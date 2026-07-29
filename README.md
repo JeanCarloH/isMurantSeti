@@ -1,4 +1,4 @@
-# Mutant Detector 🧬
+# Mutant Detector 
 
 Aplicación Angular que detecta si un humano es mutante basándose en su secuencia de ADN.
 
