@@ -1,0 +1,43 @@
+<div class="container">
+  <div class="card">
+    <div class="header">
+      <h1>Mutant Detector</h1>
+      <p class="subtitle">Ingresa la secuencia de ADN para detectar si es mutante</p>
+    </div>
+
+    <div class="form-section">
+      <label>Secuencia de ADN <span class="hint">(una fila por línea, solo A T C G)</span></label>
+      <textarea
+        [(ngModel)]="dnaInput"
+        placeholder="ATGCGA&#10;CAGTGC&#10;TTATGT&#10;AGAAGG&#10;CCCCTA&#10;TCACTG"
+        rows="6"
+      ></textarea>
+
+      <div class="actions">
+        <button class="btn-example" (click)="loadExample()">Cargar ejemplo</button>
+        <button class="btn-reset" (click)="reset()">Limpiar</button>
+        <button class="btn-check" (click)="checkDna()">Analizar ADN</button>
+      </div>
+    </div>
+
+    @if (error) {
+      <div class="error">
+        {{ error }}
+      </div>
+    }
+
+    @if (result === true) {
+      <div class="result mutant">
+        <h2>¡Es MUTANTE!</h2>
+        <p>Se detectaron más de una secuencia de 4 letras iguales.</p>
+      </div>
+    }
+
+    @if (result === false) {
+      <div class="result human">
+        <h2>Es HUMANO</h2>
+        <p>No se encontraron suficientes secuencias repetidas.</p>
+      </div>
+    }
+  </div>
+</div>
